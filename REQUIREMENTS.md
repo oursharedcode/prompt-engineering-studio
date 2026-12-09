@@ -74,29 +74,31 @@ content: everything the user writes stays in their browser or on their own disk.
 
 ### 2.5 Page layout, ads, and visitor map
 
-- FR-18 The studio SHALL occupy the left two thirds of the page; the right
-  third SHALL be a vertical rail.
-- FR-19 The top of the rail SHALL host a Google AdSense display unit,
-  configured via `src/config.js` (`adsenseClient`, `adsenseSlot`); while
-  unconfigured, a neutral placeholder SHALL keep the layout stable. `ads.txt`
-  is NOT part of this repository — Google reads it only from the domain root,
-  so it lives in `oursharedcode.github.io`.
-- FR-20 Below the ad, the rail SHALL host a small world map plus a ranked list
-  of visitor counts by country, sourced from a Cloudflare Worker
+- FR-18 The studio SHALL occupy the full width of the page, with its toolbar
+  at the top right, while no ad is configured. Once one is, a vertical rail
+  SHALL take the right third and the studio the left two thirds.
+- FR-19 That rail SHALL host a Google AdSense display unit, configured via
+  `src/config.js` (`adsenseClient`, `adsenseSlot`); while unconfigured, the
+  rail SHALL NOT render at all. `ads.txt` is NOT part of this repository —
+  Google reads it only from the domain root, so it lives in
+  `oursharedcode.github.io`.
+- FR-20 A small world map plus a ranked list of visitor counts by country
+  SHALL sit in the prose under the studio, beside the opening paragraph on
+  wide screens and after it on narrow ones, sourced from a Cloudflare Worker
   (`deploy/visitor-stats-worker.js`) configured via `src/config.js`
   (`visitorStatsUrl`); while unconfigured, a neutral placeholder SHALL appear.
 - FR-20a The counter SHALL derive country from Cloudflare's request geo header,
   SHALL count a visitor at most once per 12 hours, and SHALL NOT store IP
   addresses — only a salted, dated hash used for that deduplication.
-- FR-20b The rail SHALL NOT display the visitor total, the country count, or
+- FR-20b The map SHALL NOT display the visitor total, the country count, or
   the ranked country list until the total reaches `REVEAL_AT` (250) in
   `src/VisitorMap.jsx`. Below that figure the shaded map and a plain
   "VISITORS BY COUNTRY" label SHALL appear in their place, and counting SHALL
   continue unchanged so the tally keeps building while the figures are hidden.
   Rationale: the page was rejected for *Low value content* while the rail
   published a two-digit visitor count, most of it the author's own testing.
-- FR-21 On screens narrower than 900 px the rail SHALL drop below the studio
-  instead of compressing it.
+- FR-21 On screens narrower than 900 px the ad rail, when present, SHALL drop
+  below the studio instead of compressing it.
 
 ### 2.6 Written content
 

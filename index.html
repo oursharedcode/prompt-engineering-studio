@@ -14,10 +14,12 @@
       href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧩</text></svg>"
     />
     <!--
-      The prose under #root is static on purpose. React owns #root and nothing
-      else, so this survives every render, and a reader with JavaScript off — or
-      a crawler that does not execute it — still gets the whole page. It is not
-      hidden, boxed or shrunk to nothing: scroll past the studio and it is there.
+      The prose under #root is static on purpose. React owns #root and the
+      empty #visitors box (the visitor map, mounted by src/main.jsx) and
+      nothing else, so the prose survives every render, and a reader with
+      JavaScript off — or a crawler that does not execute it — still gets the
+      whole page. It is not hidden, boxed or shrunk to nothing: scroll past the
+      studio and it is there.
     -->
     <link rel="stylesheet" href="./src/page-notes.css" />
   </head>
@@ -39,6 +41,8 @@
         behaves — as a stack of labelled parts you can move around, rather than
         one long paragraph you reread until your eyes slide off it.
       </p>
+
+      <div id="visitors" class="visitors"></div>
 
       <h2>What the studio does</h2>
 

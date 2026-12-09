@@ -1,7 +1,7 @@
 // ─── Site configuration ──────────────────────────────────────────────────────
 // The only file you need to edit after registering with Google AdSense and a
-// visitor-map provider. Leave a value empty ("") and the page shows a neutral
-// placeholder in its spot instead.
+// visitor-map provider. Leave the AdSense values empty ("") and no ad rail
+// appears; leave visitorStatsUrl empty and the map's box shows a placeholder.
 
 export const CONFIG = {
   // Google AdSense publisher ID, e.g. "ca-pub-1234567890123456".
@@ -18,6 +18,6 @@ export const CONFIG = {
   // Base URL of the visitor-counter Worker deployed from
   // deploy/visitor-stats-worker.js, e.g.
   // "https://promengi-visitor-stats.<subdomain>.workers.dev" (no trailing slash).
-  // It tallies visitors by country and feeds the world map in the right rail.
+  // It tallies visitors by country and feeds the world map under the studio.
   visitorStatsUrl: "https://promengi-visitor-stats.oursharedcode.workers.dev",
 };

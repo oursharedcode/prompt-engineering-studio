@@ -25,8 +25,9 @@ See [REQUIREMENTS.md](./REQUIREMENTS.md) for the full requirement set.
   plain text back.
 - In-browser prompt library with colour-coded projects; template gallery of
   ready-made prompts; three themes (black / white / grey).
-- Right rail: Google AdSense unit (top) and a live world map of visitors with
-  per-country counts (bottom) — both optional and configured in one file.
+- A live world map of visitors with per-country counts, in a small card
+  beside the opening paragraph under the studio, and a Google AdSense rail on
+  the right once ad IDs are set — both optional and configured in one file.
 - **Static prose under the app** and **ten written guides** at
   [`/guides/`](./guides/) — see *Written content* below. These are plain HTML,
   not React, and are the reason the site is more than a tool.
@@ -57,10 +58,11 @@ JavaScript saw an empty `<div>`.
 **1. Prose under the app.** [`index.html`](./index.html) carries ~730 words
 below `<div id="root">`: what the studio is for, which of the twelve blocks
 actually change an answer, how the health score is weighted, what the page
-deliberately does not do. React owns `#root` and nothing else, so this survives
-every render with no wrapper and no portal. It is ordinary visible content —
-scroll past the studio and you read it — not hidden text propped up for a
-crawler. Its styling lives in [`src/page-notes.css`](./src/page-notes.css).
+deliberately does not do. React owns `#root` and the empty `#visitors` box that
+holds the visitor map, and nothing else, so this survives every render with no
+wrapper and no portal. It is ordinary visible content — scroll past the studio
+and you read it — not hidden text propped up for a crawler. Its styling lives
+in [`src/page-notes.css`](./src/page-notes.css).
 
 **2. Ten guides** under [`guides/`](./guides/), ~14,000 words, on writing system
 prompts. Each is a self-contained `guides/<slug>/index.html` sharing
@@ -105,7 +107,9 @@ Edit [`src/config.js`](./src/config.js):
 | `adsenseSlot`      | The slot ID of a vertical *Display ad* unit you create in AdSense               |
 | `visitorStatsUrl`  | Base URL of the visitor-counter Worker (see *Visitor counter* below)            |
 
-Until these are filled in, the page shows neutral placeholders in both spots.
+Until both AdSense values are filled in there is no ad rail and the studio
+takes the full width; with them set, the rail takes the right third. Without
+`visitorStatsUrl` the map's box shows a placeholder.
 
 > **`ads.txt` does not belong in this repo.** Google reads `ads.txt` only from
 > the domain root — `www.oursharedcode.com/ads.txt` — and ignores any copy at a
@@ -133,8 +137,8 @@ Until these are filled in, the page shows neutral placeholders in both spots.
 
 ## Visitor counter
 
-The right rail's world map is not a third-party widget — it runs on data the
-site owns. A small Cloudflare Worker
+The visitor map under the studio is not a third-party widget — it runs on data
+the site owns. A small Cloudflare Worker
 ([`deploy/visitor-stats-worker.js`](./deploy/visitor-stats-worker.js)) reads
 Cloudflare's own country header, keeps one tally per country in Workers KV, and
 serves it as JSON; the page renders it with Google Charts **GeoChart** (free,
@@ -155,7 +159,7 @@ deployed Worker URL (no trailing slash).
 Notes:
 
 - **Small tallies stay hidden.** Below `REVEAL_AT` (250) in
-  [`src/VisitorMap.jsx`](./src/VisitorMap.jsx) the rail shows the shaded map
+  [`src/VisitorMap.jsx`](./src/VisitorMap.jsx) the map card shows the shaded map
   and a plain "VISITORS BY COUNTRY" label; the total, the country count and the
   ranked list appear only once the total passes it. Counting is unaffected, so
   the figures return on their own. This exists because the page was carrying

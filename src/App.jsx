@@ -1,8 +1,10 @@
 import PromptStudio from "./PromptStudio";
 import AdRail from "./AdRail";
 
-// Layout: studio fills the left two thirds, the ad + visitor-map rail the
-// right third. On narrow screens the rail drops below the studio.
+// Layout: the studio fills the screen, so its toolbar sits at the top right.
+// The visitor map is in the prose below (src/VisitorMap.jsx). Once AdSense
+// IDs are set, AdRail takes the right third and the studio the rest; on
+// narrow screens the rail drops below the studio.
 export default function App() {
   return (
     <div className="app-shell">
@@ -15,7 +17,7 @@ export default function App() {
           background: #0A0E1A;
         }
         .app-main {
-          flex: 0 0 66.6667%;
+          flex: 1 1 0;
           min-width: 0;
           height: 100%;
           overflow: hidden;
@@ -23,7 +25,7 @@ export default function App() {
         @media (max-width: 900px) {
           .app-shell { flex-direction: column; height: auto; overflow: visible; }
           .app-main { flex: none; width: 100%; height: 100vh; }
-          .app-shell aside { flex: none !important; width: 100%; height: 480px; border-left: none !important; border-top: 1px solid #252D42; }
+          .app-shell > aside { flex: none !important; width: 100%; height: 480px; border-left: none !important; border-top: 1px solid #252D42; }
         }
       `}</style>
       <div className="app-main">
