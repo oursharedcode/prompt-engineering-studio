@@ -228,3 +228,10 @@ Both are plain JSON — easy to read, diff, or hand-edit.
 
 The page is intentionally low-maintenance: no server, no database, two runtime
 dependencies (react, react-dom). Routine edits touch only `src/config.js`.
+
+## Licence
+
+The code is released under the [MIT licence](./LICENSE). That covers
+everything in this repository except the written text: the text of the guides
+in `guides/` and the prose under the studio in `index.html` are © 2026
+OurSharedCode, all rights reserved.
